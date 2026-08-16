@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancionero Huasteco &mdash; Huapangos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,600;1,9..144,700&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #182338;
+    --bg-deep: #0e1626;
+    --panel: #1f2c47;
+    --panel-hi: #263757;
+    --paper: #f4ecd8;
+    --paper-dim: #b9c2d6;
+    --pink: #e94b8c;
+    --gold: #f2b705;
+    --teal: #2fbfb0;
+    --coral: #ef6b4b;
+    --line: rgba(244,236,216,0.12);
+  }
+
+  *{ box-sizing:border-box; }
+
+  html,body{
+    margin:0;
+    padding:0;
+    background: var(--bg);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(233,75,140,0.10), transparent 60%),
+      radial-gradient(ellipse 60% 40% at 90% 10%, rgba(47,191,176,0.08), transparent 60%);
+    color: var(--paper);
+    font-family: 'Work Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  ::selection{ background: var(--gold); color: #14213D; }
+
+  /* ---------- Papel picado banner ---------- */
+  .banner{
+    position:relative;
+    padding: 34px 20px 10px;
+    text-align:center;
+    overflow:hidden;
+  }
+  .string{
+    position:relative;
+    max-width: 920px;
+    margin: 0 auto 6px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(244,236,216,0.35), transparent);
+  }
+  .flags{
+    display:flex;
+    justify-content:center;
+    gap: 4px;
+    max-width: 920px;
+    margin: 0 auto;
+    transform: translateY(-1px);
+  }
+  .flag{
+    width: 34px;
+    height: 42px;
+    flex: 0 0 auto;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    animation: sway 3.4s ease-in-out infinite;
+    transform-origin: top center;
+    opacity: 0.92;
+  }
+  .flag:nth-child(6n+1){ background: var(--pink); animation-delay: 0s; }
+  .flag:nth-child(6n+2){ background: var(--gold); animation-delay: .3s; }
+  .flag:nth-child(6n+3){ background: var(--teal); animation-delay: .6s; }
+  .flag:nth-child(6n+4){ background: var(--coral); animation-delay: .9s; }
+  .flag:nth-child(6n+5){ background: var(--gold); animation-delay: .45s; }
+  .flag:nth-child(6n+0){ background: var(--pink); animation-delay: .15s; }
+
+  @keyframes sway{
+    0%,100%{ transform: rotate(-3deg); }
+    50%{ transform: rotate(3deg); }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .flag{ animation: none; }
+  }
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin: 26px 0 8px;
+  }
+  h1{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+    margin: 0 0 8px;
+    line-height: 1.05;
+    color: var(--paper);
+  }
+  h1 span{ color: var(--pink); font-style: normal; }
+  .subtitle{
+    max-width: 560px;
+    margin: 0 auto 30px;
+    color: var(--paper-dim);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  /* ---------- Controls ---------- */
+  .controls{
+    max-width: 920px;
+    margin: 0 auto 8px;
+    padding: 0 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    background: linear-gradient(var(--bg) 78%, transparent);
+  }
+  .search-wrap{
+    position:relative;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 4px 4px 4px 18px;
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  }
+  .search-wrap svg{ flex: 0 0 auto; opacity: 0.6; }
+  #search{
+    flex:1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--paper);
+    font-family: 'Work Sans', sans-serif;
+    font-size: 16px;
+    padding: 14px 4px;
+  }
+  #search::placeholder{ color: var(--paper-dim); }
+  .clear-btn{
+    background: var(--panel-hi);
+    border: none;
+    color: var(--paper-dim);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    flex: 0 0 auto;
+    margin-right: 4px;
+  }
+  .clear-btn:hover{ background: var(--pink); color: var(--bg-deep); }
+
+  .filter-row{
+    display:flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items:center;
+    justify-content: space-between;
+    margin-top: 12px;
+  }
+
+  .toggle-group{
+    display:flex;
+    gap: 6px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .toggle-group button{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    background: transparent;
+    color: var(--paper-dim);
+    border: none;
+    padding: 7px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .toggle-group button.active{
+    background: var(--pink);
+    color: #1a1224;
+  }
+
+  .alpha-row{
+    max-width: 920px;
+    margin: 12px auto 0;
+    padding: 0 20px;
+    display:flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .alpha-btn{
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    color: var(--paper-dim);
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    cursor: pointer;
+    display:flex; align-items:center; justify-content:center;
+    transition: all .15s;
+  }
+  .alpha-btn:hover{ border-color: var(--teal); color: var(--teal); }
+  .alpha-btn.active{ background: var(--teal); border-color: var(--teal); color: var(--bg-deep); font-weight:700; }
+  .alpha-btn.disabled{ opacity: 0.25; cursor: default; pointer-events:none; }
+
+  .status-row{
+    max-width: 920px;
+    margin: 18px auto 0;
+    padding: 0 20px;
+    display:flex;
+    justify-content: space-between;
+    align-items:baseline;
+    color: var(--paper-dim);
+    font-family:'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  .status-row b{ color: var(--gold); }
+
+  /* ---------- Song grid ---------- */
+  .grid{
+    max-width: 920px;
+    margin: 14px auto 80px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 14px;
+  }
+
+  .card{
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: transform .15s, border-color .15s, background .15s;
+    position: relative;
+  }
+  .card:hover{
+    transform: translateY(-2px);
+    border-color: rgba(233,75,140,0.4);
+    background: var(--panel-hi);
+  }
+  .card:focus-visible{
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+  .card-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 10px;
+  }
+  .track-no{
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+  }
+  .card h3{
+    font-family:'Fraunces', serif;
+    font-weight: 600;
+    font-size: 20px;
+    margin: 6px 0 8px;
+    color: var(--paper);
+    line-height: 1.2;
+  }
+  .card h3 mark{
+    background: var(--gold);
+    color: #1a1224;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+  .card p.preview{
+    margin:0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--paper-dim);
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card p.preview mark{
+    background: rgba(242,183,5,0.35);
+    color: var(--paper);
+    padding: 0 1px;
+    border-radius: 2px;
+  }
+  .match-count{
+    display:inline-block;
+    margin-top: 10px;
+    font-family:'Space Mono', monospace;
+    font-size: 10.5px;
+    color: var(--coral);
+    background: rgba(239,107,75,0.12);
+    padding: 3px 8px;
+    border-radius: 20px;
+  }
+
+  .empty-state{
+    max-width: 920px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align:center;
+    color: var(--paper-dim);
+  }
+  .empty-state .glyph{
+    font-size: 40px;
+    margin-bottom: 12px;
+    opacity: .6;
+  }
+  .empty-state h4{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--paper);
+    margin: 0 0 6px;
+  }
+
+  /* ---------- Modal / lyrics view ---------- */
+  .overlay{
+    position: fixed;
+    inset: 0;
+    background: rgba(10,14,24,0.72);
+    backdrop-filter: blur(3px);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding: 24px;
+    z-index: 50;
+  }
+  .overlay.open{ display:flex; }
+  .modal{
+    background: var(--bg-deep);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    max-width: 620px;
+    width: 100%;
+    max-height: 82vh;
+    overflow-y: auto;
+    padding: 30px 30px 34px;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+  }
+  .modal::-webkit-scrollbar{ width: 8px; }
+  .modal::-webkit-scrollbar-thumb{ background: var(--panel-hi); border-radius: 8px; }
+
+  .modal-close{
+    position: absolute;
+    top: 18px; right: 18px;
+    background: var(--panel);
+    border: none;
+    color: var(--paper-dim);
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .modal-close:hover{ background: var(--pink); color: var(--bg-deep); }
+
+  .modal .track-no{ margin-bottom: 4px; display:block; }
+  .modal h2{
+    font-family:'Fraunces', serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 30px;
+    margin: 4px 0 20px;
+    padding-right: 40px;
+    color: var(--paper);
+    line-height: 1.15;
+  }
+  .modal .lyrics{
+    white-space: pre-line;
+    font-size: 15.5px;
+    line-height: 1.85;
+    color: #e6ddc7;
+  }
+  .modal .lyrics mark{
+    background: var(--gold);
+    color: #1a1224;
+    padding: 0 2px;
+    border-radius: 2px;
+  }
+
+  footer{
+    text-align:center;
+    padding: 30px 20px 46px;
+    color: var(--paper-dim);
+    font-family:'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    opacity: .6;
+  }
+
+  @media (max-width: 480px){
+    .filter-row{ flex-direction: column; align-items: stretch; }
+    .toggle-group{ justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="banner">
+    <div class="string"></div>
+    <div class="flags" id="flags"></div>
+    <p class="eyebrow">Repertorio &middot; Sierra Gorda &amp; Huasteca</p>
+    <h1>Cancionero <span>Huasteco</span></h1>
+    <p class="subtitle">41 sones y huapangos de la Huasteca y la Sierra Gorda queretana, listos para el fandango. Busca por título o por una frase dentro de la letra.</p>
+  </div>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search" placeholder="Buscar por título o por versos (ej. &quot;caballo&quot;, &quot;luna&quot;, &quot;huasteca&quot;)&hellip;" autocomplete="off">
+      <button class="clear-btn" id="clearBtn" aria-label="Limpiar búsqueda">&times;</button>
+    </div>
+    <div class="filter-row">
+      <div class="toggle-group" role="group" aria-label="Dónde buscar">
+        <button data-scope="all" class="active">Título + letra</button>
+        <button data-scope="title">Solo título</button>
+        <button data-scope="lyrics">Solo letra</button>
+      </div>
+      <div class="toggle-group" role="group" aria-label="Orden">
+        <button data-sort="original" class="active">Orden del cancionero</button>
+        <button data-sort="az">A&ndash;Z</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="alpha-row" id="alphaRow"></div>
+
+  <div class="status-row">
+    <span><b id="countNum">41</b> canciones</span>
+    <span id="filterLabel"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="empty-state" id="emptyState" style="display:none;">
+    <div class="glyph">&#9835;</div>
+    <h4>No se encontró ese verso</h4>
+    <p>Prueba con otra palabra o quita el filtro de letra inicial.</p>
+  </div>
+
+  <footer>Cancionero Huasteco &mdash; hecho para tocar, no solo para leer</footer>
+
+  <div class="overlay" id="overlay">
+    <div class="modal" id="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Cerrar">&times;</button>
+      <span class="track-no" id="modalTrack"></span>
+      <h2 id="modalTitle"></h2>
+      <div class="lyrics" id="modalLyrics"></div>
+    </div>
+  </div>
+
+<script>
+  const SONGS = [{"title": "Tierras queretanas", "lyrics": "Por Querétaro, Escobedo\nY bello San juan del río\nTequis y villa progreso\nYo les brindo el cantar mío\nHermoso Pinal de Amoles\nCamargo y Peñamiller\nEl rincón de Peña Blanca\nQue su adorno es la mujer\n(coro)\nPor el Timbre y La Esperanza\nEl Doctor y Maconí\nSinceros y de confianza\nSon esos hombres de ahí\nCadereyta tiene fama\nEzequiel Montes, Bernal\nLinda tierra queretana\nYo te ofrezco mi cantar\nPor Saucin y Tancoyol\nY Landa de matamoros Y Jalpan que es un amor\npor eso les canto en coro\nSan Joaquín tierra famosa\nPor su rico mineral\nY sus mujeres hermosas\nIgual que en Ahuacatlán\n(coro)\nPa huapangos  Tolimán\nHiguerillas, Vizarrón,\nCanal y como olvidar\nA mi soriano y colón\nMisión de palmas querido\nYo nunca te olvidaré\nPueblito tan distinguido\nPor su feria de la nuez"}, {"title": "Toro requesón", "lyrics": "Yo le dije a una vaquera que me regalara un beso,\nyo le dije a una vaquera que me regalara un beso, y me dijo la matrera, Y me dijo la matrera, anda muchacho travieso, anda muchacho travieso, anda lasa la ternera y después te doy el\nbeso\neuy euy euuy\nEste es el toro cenizo de las llaves ensebadas, este es el toro cenizo de las llaves ensebadas, el pescuezo traigo liso, el pescuezo traigo liso, por andar en las paseadas, por andar en las paseadas, yo también soy cacarizo de las viruelas pasadas\neuy euy euuy\nCupido siempre lloraba por su amor que ingrato fue, cupido siempre lloraba por su amor que\ningrato fue, y solo se consolaba, y solo se consolaba, porque cuando tienen sed, porque cuando tienen sed, solitas bajan al agua son que nadie las arrié,\neuy euy euuy\nSoy el toro requesón que bajó al abrevadero dicen que me han de lazar dicen que me han de lazar con una reata de cuero con una reata de cuero Seguro me las harán, pero revuelvo al vaquero\neu eu eu"}, {"title": "Pinal de Amoles", "lyrics": "Qué bonito neblinal\nAdorna Pinal de Amoles\nAdorna Pinal de Amoles\nQué bonito neblinal\nParece la Fecha ideal\nDiciembre y sus tradiciones\nComo árbol de navidad\nCon sus blancos algodones\nAy, ay, ay, ay si hay niebla\nHay nublazones\nQue visten la sierra\nDe Pinal de Amoles\nCuando la niebla se sube\nDel bosque se ven verdores\nDel bosque se ven verdores\nCuando la niebla se sube\nSe sube y forma una nube\nY quedan las impresionas Al mirar que se descubre\nLa dulzura de sus flores\nAy, ay, ay, ay si hay niebla\nHay nublazones\nQue visten la sierra\nDe Pinal de Amoles\nDe Pinal y su región\nCon rumbo a Jalpan de Serra\nCon rumbo a Jalpan de Serra\nDe Pinal y su región\nPase de una nublason\nQue cobijaba la sierra Nació de mi inspiración  Hacerle un canto a la niebla."}, {"title": "El Paseador", "lyrics": "Yo soy aquel paseador\nMuy alegre y muy sincero\nMuy alegre y muy sincero  Yo soy aquel paseador.\nSin cometer un error\nYo me gasto mi dinero Comprando de lo mejor Como lo hace un buen ranchero.\nSi me gusta la paseada\nNunca lo puedo negar\nNunca lo puedo negar\nSi me gusta la paseada\nAllá por a madrugada\nSon mis horas de llegar\nPara ver mi prenda amada\nQue nunca puedo olvidar\nA donde yo ando paseando\nSe goza de lo mejor\nSe goza de lo mejor\nA donde yo ando paseando\nY si estoy improvisando\nHay que escuchar con amor Este bonito huapango  que se llama el paseador."}, {"title": "El ranchero potosino", "lyrics": "Para salir el lucero\nCanta el pájaro silvestre\nCanta el pájaro silvestre\nPara salir el lucero\nSe ve llevar al ranchero\nA la cintura un machete\nA la cintura un machete\nVa a trabajar al potrero\nEl ranchero es campesino\nQue su tierra la labora\nQue su tierra la labora\nEl ranchero es campesino\nA si será su destino\nPorque ilumina la aurora\nPorque ilumina la aurora\nLa tierra del potosino\nA veces este ranchero\nSe trae grandes ilusiones\nSe trae grandes ilusiones\nA veces este ranchero\nNo tendrá para calzones\nPero avienta hasta el sombrero\nPero avienta hasta el sombrero Oyendo tocar los sones."}, {"title": "El Hidalguense", "lyrics": "Una flor que no se seca\nY que su aroma convence\nEs mi querida Huasteca\nEsa Huasteca Hidalguense\nBajo el sol se abraza tanto\nSe canta y se baila el son\nLos zordos riendo en su canto\nDiciendo darse un quemón\nCORO\nLe he canto a Veracruz\nA San Luis y a Tamaulipas\nCon gusto le canto a Hidalgo\nQue tiene cosas bonitas\nPachuca la bella airosa\nDe mi tierra es capital\nDe la que vivo orgulloso\nPor su rico mineral\nPa mujeres Tulancingo\nLo mismo que Zimapán\nAy unas coloraditas\nQue hasta calentura dan\nCORO\nEs tan linda mi huasteca\nY lo más lindo es saborear\nZacahuil y carne seca\nY pemoles del lugar\nEnchiladas con bocoles\nLas truchas que buenas son\nNo hay mejor que mi huasteca\nPara darse un buen quemón\nCORO"}, {"title": "La acamaya", "lyrics": "Si te fueras a bañar\nNo te bañes en la playa\nSi te fueras a bañar\nNo te bañes en la playa\nPor qué sale un animal\nQue se llama la acamaya\nPor qué sale un animal\nQue se llama la acamaya\nUy, uy, uy, ay, ay, ay  que se llama la acamaya(x2)\nSi te fueras a bañar\nNo te bañes en el rio\nSi te fueras a bañar\nNo te bañes en el rio\nPor qué sale un animal\nQue se llama cocodrilo\nPor qué sale un animal\nQue se llama cocodrilo\nUy, uy, uy, ay, ay, ay  que se llama cocodrilo(x2)\nSi te fueras a bañar\nNo te bañes en la arena\nSi te fueras a bañar\nNo te bañes en la arena\nPor qué sale un animal\nQue se llama la sirena\nPor qué sale un animal\nQue se llama la sirena\nUy, uy, uy, ay, ay, ay  que se llama la sirena(x2)"}, {"title": "El caballito", "lyrics": "Tengo un caballo bonito\nHijo de la yegua mora\nHijo de la yegua mora\nTengo un caballo bonito(x2)\nEscuchen el sonecito\nEl que tocamos ahora\nEl que tocamos ahora\nEs el son del caballito\nSube al árbol del sereno\nA sacudir el roció\nA sacudir el roció\nSube al árbol del sereno (x2)\nAntes montaba en lo ajeno\nHoy monto en un propio y mío\nAy que caballo tan bueno Nunca se le acaba el urio\nAy te dejo con mi caballo\nEchale pasto macizo\nEchale pasto macizo\nAy te dejo a mi caballo (x2)\nLe sucede lo del gallo\nCuando las pollas reviso\nHasta las corbas me tallo  Ya parece que las piso."}, {"title": "El Taconcito", "lyrics": "Me vine de Puerto Rico en un vapor navegando pero al llegar a Tampico hoy que estaban tocando este son del taconcito que es un bonito huapango\nTacón tacón taconcito taconcito de madera\nque bonito sonecito lastima que yo me muera   lástima que yo me muera y deje a mi amor solito\nSi a Tampico vas un día y quieres ir a pasear\nno dejes de preguntar donde pasaba el tranvía donde pasaba el tranvía que corría para miramar\nTacon tacón taconcito mi taconcito huasteco\nyo vengo de un rinconcito de tradiciones repleto un verso nunca repito cuando éste son interpretó\nQuisiera andar en Tampico allá por la calle   aduana\npara echarme un refresquito allá por la sevillana y cantar el taconcito que es un huapango de fama\nYa me voy a retirar de esta alegre diversión\nsólo les quiero dejar esta recomendación cuando salgan a bailar comiencen con el tacón"}, {"title": "El Corre Caballo", "lyrics": "Corre caballo Salta la orilla brinca las trancas de Pancho Villa\nmi caballito muy obediente es el que monta mi presidente\ncuando te encuentro andas relinchando y si te lazo andas zapateando\ncorre caballo de patas blancas puedes llevarme aunque sea en ancas\ntengo un caballo color dorado\nes el que monta mi licenciado\ncorre caballo corre ligero brinca las trancas las del potrero\ncorre caballo corre alazán brinca las trancas las de don Juan\nándale y ándale flor de mayo cuando te busco ya no te hallo andale y andale flor de izote cuando te busco ya vas al trote\ncorre caballo corre loquito brinca las trancas las del cerrito corre caballo corre potrillo brinca las trancas las de ese río\ncorre caballo corre Lucero brinca las trancas de don severo corre caballo corre alazán brinca las trancas de don Julián\ncuándo te busco ya no te hallo cuando te hallo corre caballo"}, {"title": "Azucena Bella", "lyrics": "Qué bonito y que primor\nes cuando se ve la estrella.\nQué bonito y que primor\nes cuando se ve la estrella.\nSe pone en el resplandor\nlos pasos de una doncella\ny diciendo de un amor\nesta es la Azucena bella.\nSalen la Luna y el Sol,\nsalen la Luna y la estrella.\nSalen la Luna y el Sol,\nsalen la Luna y la estrella.\nSeñores este es el son\n\"La hermosa azucena bella\"\nÉste es el son de mi amor,\nque anoche me vi con ella.\nQue bonito es en el cielo\nel lucero y una estrella.\nQue bonito es en el cielo\nel lucero y una estrella.\nquise amar con mucho anhelo\ny le avisé a la doncella\ntú eres mi único consuelo,\ntú eres la azucena bella."}, {"title": "El CAIMAN", "lyrics": "Ya salieron a bailar\nLa rosa con el clavel\nAy la-la-lara-lay\nLa rosa con el clavel\nYa salieron a bailar\nLa rosa con el clavel\nLa rosa tirando flores\nEl clavel a recoger\nEl clavel a recoger\nAroma de sus olores\nMe dicen que no hay caimán en el río de Vinazco\nAy la-la-lara-lay\nEn el río de Vinazco\nMe dicen que no hay caimán en el río de Vinazco\nAyer que me fuí a bañar\nEn la posa de los arcos\nAllá me contré al caimán\nPeleando con dos lagartos\nEl caimán de buena raza\nEs el de origen huasteco\nEs el de origen huasteco\nEl caimán de buena raza\nEl caimán de buena raza\nEs el de origen huasteco\nEse caimán ya se pasa\nA pesar de que está viejo\nQue le diste tu en casa\nY anda buscando pellejo\nEl caimán ya está muy viejo\nPero así se anda casando\nPero así se anda casando\nEl caimán ya está muy viejo\nEl caimán ya está muy viejo\nPero así se anda casando\nLa novia es el pueblo viejo\nLa boda está preprando\nEn las conchas de un cangrejo\nLas jaibas andan bailando"}, {"title": "El Perdiguero", "lyrics": "Una perdiz en su vuelo\nSe detuvo a descansar\nY lo mismito yo anhelo\nUn día a tus brazos llegar\nY que en tu delicado pelo\nMe pudiese acurrucar\nEl cielo pintaba en rojo\nEl día en que te vi marchar\nY me quedé hecho despojos\nCómo le voy a explicar\nCómo decirle a mis ojos\nQue ya no te han de mirar\nAl pie de una verde mora\nTriste una perdiz cantaba\nQue no llegara la aurora\nA la luna le imploraba\nPorque la prenda que adora\nPara siempre se marchaba\n¿Qué te debo o qué te di?\nCupido, seme sincero\nCuando el alma te ofrecí\nQue la mujer que yo quiero\nQue la mujer que yo quiero\nMe quiere también a mí\nBendita la vida mia\nY como la luz del día\nEs al mismo amanecer\nTodita me versería\nEs a tu nombre, mujer\nTu amor que en mi pecho anida\nAviva mi palpitar\nY por el prenda querida\nLo que quieras te he de dar\nNada más nunca me pidas\nQue te tenga que olvidar"}, {"title": "El Rebozo", "lyrics": "Óyeme morena linda\nQuiero decirte una cosa\nQuiero que sepas que te amo\nPor ser linda y primorosa\nY también quiero saber\nSi tú me amas con locura\nY me digas con dulzura\nSi me has de corresponder\n//Ay ay ay ay ay\nSeré dichoso\nCuando me tapes prieta del alma con tu Rebozo//\nNos iremos a la Feria\nA bailar un zapateado\nAl compás de los Huapangos\nCon pasitos bien marcados\nÁndale morena linda\nConcédeme tu querer\nMira que te quiero mucho\nYa no me hagas padecer\n(Se repite Ay ay ay ay)\nVoy a comprarte un listón\nPa'ponértelo en la frente\nPero ha de ser tricolor\nPara que se admire la gente\nCon tu vestido de china\nY tú zapatos brillantes\nY yo vestido de Charro\nNos veremos Elegantes"}, {"title": "La Leva", "lyrics": "Soy soldado de levita de esos de caballeria\nDe esos de caballeria soy soldado de levita\nYo le dige a mi prietita abrazame vida para ver si se me quita esta terrible agonia\nLas aves en su alto vuelo todas vuelan hacia ti,\ntodas vuelan hacia ti las aves en su alto vuelo\nAl acariciar tu pelo todas me dicen que si, todas me dicen que si tu eres un angel del cielo\nAy mujer que ingrata eres, ay mujer que ingrata eres, te burlas de mi cariño, te burlas de mi cariño\nTeniendo tantos placeres engañame como un niño, engañame como un niño, pero dime que me quieres\nSi hay algún remordimiento\nde amor en el corazón\nde amor en el corazón\nsi hay algún remordimiento\nSe transmite como el viento\nporque las miradas son\nporque las miradas son\navisos del pensamiento.\nSi yo llegará a sentir\nsi yo llegara a sentir,\nde tus labios el calor\nde tus labios el calor,\nsi yo llegara a sentir\nterminaría mi sufrir\nporque en tus labios de amor\nporque en tus labios de amor\nestaría mi porvenir"}, {"title": "Las Tres Huastecas", "lyrics": "Para hablar de las huastecas hay que haber nacido alla\nSaborear la carne seca con traguitos de mezcal\nFumar cigarrito de hoja, prenderlo con pedernal\nY aquel que mejor lo moja mas largo lo fumará\nEsas huastecas yo no se lo que tendrán Que el que una vez las conoce regresa y se queda allá\nHuastecas lindas como las voy a olvidar\nSi nací con su querencia, si nací con su cantar\nLa huasteca potosina tiene flores de a montón\nSierras llenas de neblina y laderas de ilusión\nEn la huasteca hidalguense no se alivia el corazón\nAunque diga usted dispense no amanece en su colchón\n(CORO)\nHuasteca veracruzana que se arrulla con el mar\nQue le canta a sus montañas y se duerme en su palmar\nLazando toros ladinos corriendo por el breñal\nMientras lloran los violines huapangueando en el corral"}, {"title": "El Tejoncito", "lyrics": "Yo soy como el tejoncito\nPorque nunca anda confiado\nSiempre busco un arroyito con sombrita pa′ cercear\nA mi prieta he de esperar\nQue baje al agua, al pocito\nA llenar su cantarito para írselo a cargar\nNo pierdo las esperanzas\nDe hacer lo del tejoncito\nLlevarte a mi jacalito, que está a orillas del maizal\nBesar tu linda boquita\nDe besito por besito\nAbracito y abracito\nDe besito y abracito, hasta poderte llenar\nPor eso es que el tejoncito\nSiempre quiere andar solito\nCortadito del atajo, si no, lo hacen asustar\nPorque cuando entra al maizal\nEscoge su mazorquita\nPela hojita por hojita\nDe granito por granito\nY dejarle encueradita pa' poderla saborear"}, {"title": "El Ranchero", "lyrics": "Aquí se planta un ranchero que alegre les va a cantar\nQue alegre les va a cantar, aquí se planta un ranchero\nLe canto al amor que quiero, a esa que me sabe amar\nPara ella mi amor entero, se lo doy sin vacilar\nAy, la-la-la; ay, la-la-la\nPara ella mi amor entero, se lo doy sin vacilar\nEs mi orgullo ser ranchero, ¿para qué lo he de negar?\n¿Para qué lo he de negar? Es mi orgullo ser ranchero\nSiempre cargo mi sombrero y mi riata de enlazar\nTambién soy muy buen vaquero para eso de manganear\nAy, la-la-la; ay, la-la-la\nTambién soy muy buen vaquero para eso de manganear\nEnamorar a rancheras ha sido mi profesión\nHa sido mi profesión enamorar a rancheras\nUnas prietas y otras güeras, llaman toda la atención\nCuando quieren de a de veras te entregan el corazón\nAy, la-la-la; ay, la-la-la\nCuando quieren de a de veras te entregan el corazón"}, {"title": "La Azucena", "lyrics": "Cuando me agobia la pena\nTriste me pongo a cantar\nY versos hago en cadena\nPorque no puedo sacar\nDe mi pecho una azucena\nQue no dejo de adorar.\nAzucena blanca flor\nDel jardín la más florida\nDame un suspiro de amor\nPara así al final querida\nArrullarme en el calor\nDe tus pétalos mi vida.\nDe azucenas una huerta\nYo quisiera poseer\nPara llegar a tu puerta\nY mil ramos ofrecer\nY que así caigas en cuenta\nDe mi cariño mujer.\nAdorarte es mi porfía\nMujer que me has dado hechizo\nPon fin a tu tiranía\nY con tus preciosos rizos\nY con tus preciosos rizos\nEnreda la vida mía.\nHuasteca jardín florido\nQue dios con gracia Becó\nYo te estoy agradecido\nQue de tu seno se crío\nY en tu campo a florecido\nLa azucena que amo yo.\nEn los últimos segundos\nDe esta vida ingrata o plena\nCómo último aliento abundo\nA dios ruego voz serena\nQue no me voy de este mundo\nSin entonar la azucena."}, {"title": "La Rosa Arribeña", "lyrics": "Corté la flor más hermosa\nQue se miraba divina\nMe dijo la mariposa\nEscucha bien perla fina\nSi te llevas una rosa\nAprende a querer la espina\nUna docena de rosas\nCorté para regalarte\nPara decirte mil cosas\nCada pétalo por parte\nLlevan escrita una prosa\nCon el fin de conquistarte\nCómo blanca margarita\nEs la piel de mi adorada\nY como dos florecitas\nSus mejillas coloradas\nSus mejillas coloradas\nParecen tiernas rositas\nEres rosita arribeña\nDiferente a la huasteca\nEres rosita arribeña\nDiferente a la huasteca\nNo digas que tienes pena\nDe que algo tu no sepas\nAquí conmigo te enseñas\nYo siempre he de padecer\nLos amores de rosita\nYo siempre he de padecer\nLos amores de rosita\nTu debes de comprender\nQue tu eres la mas bonita\nAquello al amanecer\nTiene que ser tu trompita"}, {"title": "El Caballo Arribeño", "lyrics": "Señores que son es este este que estamos tocando es el caballo arribeño que es un bonito huapango señores que son es este el que tocamos ahora es el caballo arribeño hijo de la yegua mora\nCorriendo corriendo me di un tropezón huarache de palo corría de barson (2)\nDe Guanajuato me traje mi caballito ligero\nNo quiero que se me raje lo quiero pa cualquier terreno y aunque este mal el paraje sabe respetar el freno\nCoro\nFui a salir a campear con rumbo de la barranca\nA ver si puedo lazar a un caballo frente blanca\nQue se salió del corral\nJunto con una potranca"}, {"title": "El Sombrerito", "lyrics": "Este son del sombrerito\nes un bonito huapango, ay\nes un bonito huapango\neste son del sombrerito\nTiene un paso muy bonito\ncuando lo andan zapateando, ay\nno recio pero quedito\npero se alegra el fandango.\nQuise hacerla de coyote\nQue me dijera el matrero\nQue me dijera el matrero\nQuise hacerla de coyote\nPor andar en el borlote\nMe fui a dar a un gallinero\nCondenado guajolote\nQue me ensucia mi sombrero\nEste sombrero que tengo\nYo lo compré en Tantoyuca\nYo lo compré en Tantoyuca\nEste sombrero que tengo\nLo venden en Tianguistengo\nEn yatipan y Huejutla\nEn yatipan y Huejutla\nY de mi chahuaco vengo\nCuando el sombrero me pongo\nY la gozo quebradita\nY la gozo quebradita\nCuando el sombrero me pongo\nSiento que me voy al fondo\nY le digo a mi prietita\nVamos de hombro con hombro\nA tocar mi guitarrita"}, {"title": "La orquídea", "lyrics": "Mujer, por esos desdenes\nQuieres verme en el exilio\nEsas formas que tú tienes\nForman mi más grande idilio\nSolo mi amor entretienes\nY no les brindas auxilio\nQuererte será mi anhelo\nPorque mi pasión no cesa\nTú tienes esa belleza\nQue a todas despierta celo\nComo de la orquídea\nNo hay flor que no sienta envidia\nSea rosa o sea bugambilia\nTú eres la que más prefiero\nUn cáliz hallo en tu boca\nTallo fiel es tu silueta\nSensaciones me provoca\nPues solo verte me inquieta\nY mi ser a ti se avoca\nPorque el amarte es mi meta\nDe tus labios tengo sed\nY tengo, de amarte, un hambre\nPues tus encantos, mujer\nSon como la miel de enjambre\nY no te vas a perder\nDe una vez, aunque sea tarde"}, {"title": "La bruja de la huasteca", "lyrics": "Les hablo de una señora, al parecer muy decente Que a determinada hora deja el catre de repente\nHace una lumbre en el piso y luego a rezar se sienta Y como si fuera hechizo, se pone a saltar contenta\nBrinca la lumbre\nUno, dos, tres, cuatro, cinco, seis y siete, caramba Vuelta, termina, se inclina y cae sin rodillas Luego las esconde detrás del molino\nPa' que su marido, no las pueda hallar\nToma su escoba\nVuela buscando un niño recién nacido\nLe chupa la sangre, pues tiene hambre\nY en un instante busca a los enfermos, agonizantes\nVa al camposanto, por algún muerto que ha descubierto Come y rasguña, no es culpa suya Que sea tan mala, que tenga mañas\nQue sea tan inquieta y en la Huasteca le guste andar\nY para ahuyentarla se usan alfileres\nTijeras y enseres que en cruz se pondrán\nCuando un niño llora estén preparados\nPorque esta señora pronto llegará"}, {"title": "El fandanguito", "lyrics": "Ay lalala\nFandanguito va a cantar\ntú eres el rey de los sonrs\ntú eres el rey de los sones\nAy lalala\nEn El Paso de El Saucito\nSe me partieron los remos\nEn El Paso de El Saucito\nAy lalala\nCuando yo me confesaba\nCon un cura chaparrito\nCon un cura chaparrito\nAy lalala\nSi el fandanguito no fuera\nCausaría mi perdición\nSi el fandanguito no fuera"}, {"title": "El zopilotito", "lyrics": "Este es el zopilotito\nQue andaba por el potrero\nEste es el zopilotito\nQue andaba por el potrero\nPa que bailen mis paisanos\nCampesinos y rancheros (2)\nY alaquimichu el zopilotito\nY alaquimichu se fue para arriba (2)\nPorque se andaba comiendo\nLas costillas de una hormiga(2)\nPobre del zopilotito\nQue come carne y se empacha(2)\nSi yo fuera zopilote\nMe comería a una muchacha (2)\n(CORO)\nPasando por Gardonal\nRumbo para mi pueblito (2)\nAhí me oyeron cantar\nEl son del zopilotito (2)\n(2)"}, {"title": "Ahuacatlense", "lyrics": "A orillas de carretera\nseguro lo encontrarás\nseguro lo encontrarás\na orillas de carretera\nhay un poblado en la sierra\nque muchos conocerán\ncerca de Jalpan de sierra\nsu nombre es Ahuacatlán\nSu gente es hospitalaria\nlo digo desde que supe\nfestejan la Candelaria y\nla virgen de Guadalupe\nHasta el alma se estremece\ndonde el huapango fulgora\ndonde el huapango fulgora\nhasta el alma se estremece\nAhuacatlán comparece\ncon su gente bailadora\nbailan desde que oscurece\nhasta que llega la Aurora\nCoro\nAhuacatlán apreciado                                                                                                                                                     a músicos y troveros\na músicos y troveros\nAhuacatlán apreciado también\nhan homenajeado\na distintos compañeros\npor eso lo hemos nombrado\ncasa de los huapangueros"}, {"title": "Queretano", "lyrics": "Queretano soy señores\nY le atoro a las manganas\nLe entro a todos los amores\nPoque siempre me dan ganas\nY traigo pa los traidores\nEl cerro de las campanas\nHaaay mi queretaro lindo\nTe llevo en el corazon\nLe voy cantando a mi cielo\nMi cielo querido rayito de sol\nDicen que los gavilanes\nNunca pierden una presa\nPorque hay muchos caporales\nQue traen de segunda mesa\nPorque hay mujeres fatales\nQue los toman por sorpresa\nHe bajado hasta el poblado\nPor el rumor que se corre\nTraigo fama de pelado\nY busco quien me la borre\nVoy a jugarme un volado\nAunque me den en la torre"}, {"title": "La petenera", "lyrics": "Petenera, petenera, ¿quién te pudiera comprar?\nPetenera, petenera, ¿quién te pudiera comprar?\nOjalá y que yo pudiera; ay, na, na; ay, na, na, na\nOjalá que yo pudiera cuando menos entonar\nComo entona la sirena ahí entre las olas del mar\nFrancia, París y España; Roma, Londres y Turquía\nFrancia, París y España; Roma, Londres y Turquía\nPero Asía nos acompaña; ay, na, na; ay, na, na, na\nPero Asia nos acompaña; Puerto Rico y Oceanía\nAy, también la Gran Bretaña, África y la tierra mía\n¡Seguro!\nCupido sacó un pescado y luego lo puso en paz\nCupido sacó un pescado y luego lo puso en paz\nY como era desconfiado; ay, na, na; ay, na, na, na\nY como era desconfiado, le dijo: \"Ahora no te vas\"\nUn clavo saca otro clavo si no lo remacha más"}, {"title": "EL cotorro", "lyrics": "Cotorro cotorro huasteco (cotorro)\nPa mi que no llega a viejo (lo dejo)\nPor andar de enamorado(cuñado)\nLe robaron el mandado (conejo) (2)\nUn cotorro se peleaba\nAl pie de una serranía\nSu contrincante era un león\nQue sus colmillos lucía\nEl cotorro muy sereno\nCon sus palabras decía\nTú me has de hacer los mandados\nY la leona será mía\n(cotorro……)\nAl cotorro lo golpearon\nPor andar de entrometido\nPor andar de entrometido\nAl cotorro lo golpearon\nDe una casa lo sacaron\nPorque ahí estaba escondido\nEnamoraba mujeres\nSolteras y con maridos\n(cotorro……)\nEl cotorro es muy picado\nSe emborracha diariamente\nSe emborracha diariamente\nEl cotorro es muy picado\nQuiere pedirle al estado\nQue le firme una patente\nNo le hace que muera ahogado\nEn un barril de aguardiente."}, {"title": "La Antonia", "lyrics": "Antonia, ya estoy aquí\nYa vine de donde andaba(2)\nMira que solo volví\nPara probar que te amaba\nAntonia, no seas así\nNo me trates como nada\nNo me digas que no es cierto\nDe veras no estoy mintiendo(2)\nSi estoy dormido o despierto\nComo quieras te estoy viendo\nPuede que después de muerto\nTe siga, Antonia, queriendo\nPor vida de Dios, Antonia\nQue en el cielo no hay gobierno\nSan Pablo tenía una novia\nY se la voló San Pedro(2)\nDicen que rogar no es bueno\nA mujer engañadora(2)\nY esto digo por Antonia\nQue anda con otros amores\nLa burla que más que el freno\nSe le quedan los amores\nEn mi casa me regañan\nPorque a las mujeres quiero(2)\nYo trabajaré con maña\nPara así tener dinero\nPues las mujeres se hallan\nComo yeguas en potrero"}, {"title": "La Cecilia", "lyrics": "Cecilia lindo amorcito, te adoro con devoción\nTe adoro con devoción Cecilia lindo amorcito\nCecilia lindo amorcito, te adoro con devoción\nTe adoro con devoción Cecilia lindo amorcito\nQuisiera darte un besito, prueba de mi pasión\nY estarme recostadito juntito a tu corazón\nCecilia ya me despido, ya me voy a retirar\nYa me voy a retirar, Cecilia ya me despido\nCecilia ya me despido, ya me voy a retirar\nYa me voy a retirar, Cecilia ya me despido\nSi de veras me has querido, no dejes de preguntar\nSi me encuentro muerto o vivo o me llevan a enterrar\nCecilia por tu mirar\nMe estoy muriendo de amor(2)\nCuando no te pueda hablar\nEscúchame por favor\nEscúchame por favor\nSi acaso me oyes cantar\nCecilia no seas así\nNo seas tan mal pagadora(2)\nQue mi corazón por ti\nLagrimas de sangre lloran\nLagrimas de sangre lloran\nLo que tu no harías por mí"}, {"title": "Las conchitas", "lyrics": "Eres conchita del mar\neres conchita del mar\nperla fina del oriente\nperla fina del oriente\neres conchita del mar.\nConchita no seas así\nConchita si me desprecias\nla vida daría por tí\nla vida daría por tí.\nSi Conchita me dijera\nsi Conchita me dijera\nque la llevara a pasear\nme la llevaría muy lejos\nal otro lado del mar.\nTe he de llevar a pasear\nte he de llevar a pasear\nhasta la tierra caliente\nhasta la tierra caliente\nte he de llevar a pasear\nCon los chinos de tu frente(2)\nMe mandaste amarrar\nMe mandaste amarrar\nCon los chinos de tu frente\nComo era niño inocente(2)\nNo me podía desatar\nAquí me tienes presente\nHermosa concha del mar\nYa no me voy a bañar(2)\nA las playas de almorol\nA las playas den Almorol\nYa no me voy a bañar\nPor las orillas del mar(2)\nMe llegó la invitación\nConchita se va a casar\nSu novio es un caracol"}, {"title": "El triunfo", "lyrics": "Siempre suelo resistir\nDel amor sus amenazos\nPero me dejo invadir\nSi las tropas son tus brazos\nSi las tropas son tus brazos\nQue me vienen a rendir.\nA saber te voy a dar\nQue en mi pecho haces enredo\nSi al amor me has de retar\nA ti el triunfo te concedo\nQue con tus ojos mirar\nA tus pies rendido quedo.\nQuise jugar y perdí\nDe tu cariño el derecho\nEl triunfo te cedo a ti\nQue te adorará mi pecho\nQue te adorará mi pecho\nAunque te vayas de mi.\nMis ojos de amor padecen\nCuando a tu nombre suspiro\nY así toditas las veces\nCuando cada que te miro\nCuando cada que te miro\nMás hermosa me pareces."}, {"title": "La muerte", "lyrics": "La muerte me anda buscando, para poderme llevar, ¡para poder me llevar!.\nla muerte me anda buscando.\nla muerte me anda buscando, para poderme llevaaaar, ¡para poderme llevar!, la muerte me anda buscando.\npero como ande fandango, muy facil me va a encontrar, voy a tocarle un huapango para verla zapatear.\nla muerte es aprovechada yo no me quiero morir, ¡yo no me quiero morir!, la muerte es aprovechada,\nla muerte es aprovechada, yo no me quiero morir, yo no me quiero morir, la muerte es aprovechada.\nme enseña terrible cara, me dice te vaz a ir, calaquita no seas mala, dejame otros dias vivir.\ncuando se me llegue el dia no quiero que esten llorando, no quiero que esten llorando, cuando se me llegue el dia, cuando se me llegue el dia, no quiero que esten llorando, cuando se me llegue el dia, yo quiero que alla alegria, cuando me esten sepultando y mucho agradeceria que me tocaran un huapango"}, {"title": "La porteñita", "lyrics": "Nunca pescador he sido ni he pisado el altamar\nNunca pescador he sido ni he pisado el altamar\nPero en tus ojos Cupido ha puesto al cielo y el mar\nNo quiero más don conmigo que el de tus ojos mirar\nSoy velero sin motor y tú eres brisa costeña\nSoy velero sin motor y tú eres brisa costeña\nSoy huasteco cantador y tú de mis versos dueña\nEres de la costa el sol, lindo arrebol, mi porteña\nPorteñita de mi amor\nSon tus ojitos anzuelos\nY por voluntad soy yo\nCautivo de tus hoyuelos\nLuces del nocturno cielo que adornan el firmamento\nLuces del nocturno cielo que adornan el firmamento\nSon de los barcos consuelo cuando buscan dar al puerto\nEn cambio, en mi todo anhelo, en tu cariño lo encuentro\nLinda porteña de tez color espuma del mar\nLinda porteña de tez color espuma del mar\nSi de mis ojos te ves cuando sales a bailar\nComprenderás mi avidez por tus caricias gozar\nPorteñita de mi amor\nSon tus ojitos anzuelos\nY por voluntad soy yo\nCautivo de tus hoyuelos"}, {"title": "Ruego por ti", "lyrics": "Vida de mi vida, te he entregado el corazón a ti No, no lo abandones, no le pidas que te vea partir\nLágrimas de amor\nMe has dejado llorando\nPensando en qué fue lo que te hizo marcharte de aquí\nY lloré, pidiéndole a Dios\nQue todo sea solo una mentira y no vayas jamás a alejarte de mí\nverse\nSiéntete inocente que la culpa yo la tengo aquí\nPues ilusamente yo admiré tu ser con frenesí\nchorus\nLágrimas de amor\nMe has dejado llorando\nPensando en qué fue lo que te hizo marcharte de aquí\nLloré, pidiéndole a Dios\nQue todo sea solo una mentira y no vayas jamás a alejarte de mí\nverse\nDe un cariño unido, solo queda que me veas sufrir\nTodo lo vivido y compartido yo lo guardo aquí\nchorus\nLágrimas de amor\nMe has dejado llorando\nPensando en qué fue lo que te hizo marcharte de aquí\nY lloré, pidiéndole a Dios\nQue todo sea solo una mentira y no vayas jamás a alejarte de mí"}, {"title": "El gallo", "lyrics": "El gallo que se serena\nDebajo del árbol canta\nDebajo del árbol canta\nEl gallo que se serena(2)\nEl que duerme en casa ajena\nMuy temprano se levanta\nCon la vista muy serena\nMirando pa′ donde arranca\nHe sabido con frecuencia\nQue deseabas conocerme\nQue deseabas conocerme\nHe sabido con frecuencia(2)\nAquí estoy a tu presencia\nAlza los ojos a verme\nY tendrás por experiencia\nQue este gallo no se duerme\nSi escucharas la cantada\nDe un gallo quiquiriquí\nDe un gallo quiquiriquí\nSi escucharas la cantada\nDale un besito a la almohada\nHaz de cuenta que yo fui\nQue vine en la madrugada\nA despedirme de ti"}, {"title": "El querreque", "lyrics": "Es buena la cervecita\nPara el que está desvelado\nPara el que está desvelado\nEs buena la cervecita\nYo prefiero un tequilita\nQue es lo mejor pa' lo hinchado\nQue es lo mejor pa' lo hinchado\nY hasta lo panzón se quita\nQuerreque\nDel whisky y el aguardiente\nCuál es el mejor licor\nCuál es el mejor licor\nDel whisky y el aguardiente\nYo digo que el aguardiente\nPorque es emborrachador\nEmborracha al presidente\nTambién al gobernador\nQuerreque\nMe encontré con la huesuda\nSin saber que era la muerte\nSin saber que era la muerte\nMe encontré con la huesuda\nMe dijo la muy testaruda\nNo bebas el aguardiente\nVas a morir de una cruda\nY amarga será tu suerte\nQuerreque\nCuando la muerte se inclina\nA llevarse a los mortales\nA llevarse a los mortales\nCuando la muerte se inclina\nNo valen la medicina\nNi vidas artificiales\nNi los caldos de gallina\nCon todos sus materiales\nQuerreque\nUn querreque en un estero\nCantaba desesperado\nCantaba desesperado\nUn querreque en un estero\nY le dijo un carpintero\nHombre, vive con cuidado\nQue siendo yo carbonero\nUna vieja me ha tiznado\nQuerreque\nCuando me pongo a tomar\nDe todos soy descendiente\nDe todos soy descendiente\nCuando me pongo a tomar\nMi padre es el aguardiente\nMi padrino es el mezcal\nEl refino es mi pariente\nY el pulque, hermano carnal\nQuerreque"}, {"title": "Las flores", "lyrics": "Dice mi Dios que pequé y que mi alma he condenado(2)\nPero de ti le conté y fácil me ha perdonado\nQue del Edén le robé flores para tu tocado\nDe flores, un ramillete yo te voy a regalar\nDe flores, un ramillete yo te voy a regalar\nCon ellas un brazalete donde tienes que grabar\nVida, que tú prometes, no dejarlas marchitar\nSiendo el campo tan florido, yo solo quiero una flor(2)\nTodo el jardín es testigo que me duele el corazón\nPor no tenerla conmigo ni ser dueño de su amor\nUna blanca margarita que en mis praderas floreaba\nUna blanca margarita que en mis praderas floreaba\nEra tan tierna y bonita que cuando se marchitaba\nPor salvar mi florecita, yo la misma vida daba\nMuchas flores en el campo ya he dejado marchitar\nMuchas flores en el campo he dejado marchitar\nMientras riego con mi llanto, en mi pecho aquel lugar\nDónde sembraste tu encanto, que nunca podré olvidar\nCual capullos que florecen, cuando el sol los ilumina\nCual capullos que florecen, cuando el sol los ilumina\nMi corazón se enternece al mirar una tarima\nPues mi amor le pertenece a una linda bailarina"}, {"title": "El ausente", "lyrics": "Si recuerdas que te amé\nCorazón llore descalza\nCorazón llore descalza\nSi recuerdas que te amé\nQue también por ti lloré\nCuando perdí la esperanza\nCuando perdí la esperanza\nY tu tiempo acaricie\nEl que suspira lo siente\nY lo siente para así\nY lo siente para así\nEl que suspira lo siente\nPorque de continuamente\nLes guste de lo que a mi\nLes guste de lo que a mi\nAmaré vivir ausente\nAusente de mi estarás\nPero no de mi memoria\nPero no de mi memoria\nAusente de mie estarás\nY tu bien comprenderás\nQue para ti es una gloria\nQue para ti es una gloria\nAusente te quiero más\nEs infame la agonía\nLa que tu ausencia me deja\nLa que tu ausencia me deja\nEs infame la agonía\nMás ingrata la ironía\nQue, entre más de mí te alejas\nQue, entre más de mí te alejas\nMás te adoro, vida mí"}];
+
+  // Assign stable order numbers as they appear in the source cancionero
+  SONGS.forEach((s, i) => s.order = i + 1);
+
+  const state = {
+    query: '',
+    scope: 'all',      // all | title | lyrics
+    sort: 'original',  // original | az
+    letter: null
+  };
+
+  const grid = document.getElementById('grid');
+  const emptyState = document.getElementById('emptyState');
+  const countNum = document.getElementById('countNum');
+  const filterLabel = document.getElementById('filterLabel');
+  const searchInput = document.getElementById('search');
+  const clearBtn = document.getElementById('clearBtn');
+
+  // ---- Flags (decorative papel picado) ----
+  const flagsEl = document.getElementById('flags');
+  for (let i = 0; i < 21; i++){
+    const f = document.createElement('div');
+    f.className = 'flag';
+    flagsEl.appendChild(f);
+  }
+
+  // ---- Alphabet row ----
+  const alphaRow = document.getElementById('alphaRow');
+  const ALPHABET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  const availableLetters = new Set(
+    SONGS.map(s => normalize(s.title).charAt(0).toUpperCase())
+  );
+  ALPHABET.forEach(letter => {
+    const btn = document.createElement('button');
+    btn.className = 'alpha-btn' + (availableLetters.has(letter) ? '' : ' disabled');
+    btn.textContent = letter;
+    btn.dataset.letter = letter;
+    btn.addEventListener('click', () => {
+      if (state.letter === letter){
+        state.letter = null;
+        btn.classList.remove('active');
+      } else {
+        document.querySelectorAll('.alpha-btn.active').forEach(b => b.classList.remove('active'));
+        state.letter = letter;
+        btn.classList.add('active');
+      }
+      render();
+    });
+    alphaRow.appendChild(btn);
+  });
+
+  // ---- Scope + sort toggles ----
+  document.querySelectorAll('.toggle-group button[data-scope]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.toggle-group button[data-scope]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.scope = btn.dataset.scope;
+      render();
+    });
+  });
+  document.querySelectorAll('.toggle-group button[data-sort]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.toggle-group button[data-sort]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      state.sort = btn.dataset.sort;
+      render();
+    });
+  });
+
+  // ---- Search input ----
+  searchInput.addEventListener('input', (e) => {
+    state.query = e.target.value;
+    clearBtn.style.display = state.query ? 'flex' : 'none';
+    render();
+  });
+  clearBtn.addEventListener('click', () => {
+    state.query = '';
+    searchInput.value = '';
+    clearBtn.style.display = 'none';
+    searchInput.focus();
+    render();
+  });
+
+  function normalize(str){
+    return (str || '')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
+  }
+
+  function highlight(text, query){
+    if (!query) return escapeHtml(text);
+    const norm = normalize(text);
+    const q = normalize(query);
+    if (!q) return escapeHtml(text);
+    let result = '';
+    let i = 0;
+    let idx = norm.indexOf(q);
+    if (idx === -1) return escapeHtml(text);
+    while (idx !== -1){
+      result += escapeHtml(text.slice(i, idx));
+      result += '<mark>' + escapeHtml(text.slice(idx, idx + query.length)) + '</mark>';
+      i = idx + query.length;
+      idx = norm.indexOf(q, i);
+    }
+    result += escapeHtml(text.slice(i));
+    return result;
+  }
+
+  function escapeHtml(str){
+    return (str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function countMatches(text, query){
+    if (!query) return 0;
+    const norm = normalize(text);
+    const q = normalize(query);
+    if (!q) return 0;
+    let count = 0, i = 0, idx;
+    while ((idx = norm.indexOf(q, i)) !== -1){ count++; i = idx + q.length; }
+    return count;
+  }
+
+  function bestSnippet(lyrics, query){
+    const lines = lyrics.split('\n');
+    if (!query) return lines.slice(0, 3).join('\n');
+    const q = normalize(query);
+    const hitLine = lines.find(l => normalize(l).includes(q));
+    if (!hitLine) return lines.slice(0, 3).join('\n');
+    const idx = lines.indexOf(hitLine);
+    const start = Math.max(0, idx - 1);
+    return lines.slice(start, start + 3).join('\n');
+  }
+
+  function getFiltered(){
+    let list = SONGS.slice();
+    const q = state.query.trim();
+
+    if (state.letter){
+      list = list.filter(s => normalize(s.title).charAt(0).toUpperCase() === state.letter);
+    }
+
+    if (q){
+      list = list.filter(s => {
+        const inTitle = normalize(s.title).includes(normalize(q));
+        const inLyrics = normalize(s.lyrics).includes(normalize(q));
+        if (state.scope === 'title') return inTitle;
+        if (state.scope === 'lyrics') return inLyrics;
+        return inTitle || inLyrics;
+      });
+    }
+
+    if (state.sort === 'az'){
+      list.sort((a, b) => normalize(a.title).localeCompare(normalize(b.title)));
+    } else {
+      list.sort((a, b) => a.order - b.order);
+    }
+
+    return list;
+  }
+
+  function render(){
+    const list = getFiltered();
+    const q = state.query.trim();
+
+    countNum.textContent = list.length;
+    let labelParts = [];
+    if (state.letter) labelParts.push('letra "' + state.letter + '"');
+    if (q) labelParts.push('“' + q + '”');
+    filterLabel.textContent = labelParts.length ? 'filtrando por ' + labelParts.join(' + ') : '';
+
+    grid.innerHTML = '';
+    emptyState.style.display = list.length ? 'none' : 'block';
+
+    list.forEach(song => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+
+      const snippetSource = (state.scope === 'title') ? song.lyrics.split('\n').slice(0,3).join('\n') : bestSnippet(song.lyrics, q);
+      const matches = countMatches(song.lyrics, q) + countMatches(song.title, q);
+
+      card.innerHTML = `
+        <div class="card-top">
+          <span class="track-no">N&deg; ${String(song.order).padStart(2,'0')}</span>
+        </div>
+        <h3>${highlight(song.title, q)}</h3>
+        <p class="preview">${highlight(snippetSource, q)}</p>
+        ${ (q && matches > 0) ? `<span class="match-count">${matches} coincidencia${matches===1?'':'s'}</span>` : '' }
+      `;
+
+      card.addEventListener('click', () => openModal(song, q));
+      card.addEventListener('keypress', (e) => { if (e.key === 'Enter') openModal(song, q); });
+
+      grid.appendChild(card);
+    });
+  }
+
+  // ---- Modal ----
+  const overlay = document.getElementById('overlay');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalTrack = document.getElementById('modalTrack');
+  const modalLyrics = document.getElementById('modalLyrics');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(song, q){
+    modalTrack.textContent = 'N° ' + String(song.order).padStart(2,'0') + ' de 41';
+    modalTitle.innerHTML = highlight(song.title, q);
+    modalLyrics.innerHTML = highlight(song.lyrics, q);
+    overlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    overlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  modalClose.addEventListener('click', closeModal);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+  render();
+</script>
+</body>
+</html>
